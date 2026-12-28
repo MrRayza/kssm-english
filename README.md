@@ -41,19 +41,19 @@ npm run build
 npm run preview
 ```
 
-## Build a native Android APK later
+## Getting the Android APK
 
-This checkout has no Java JDK or Android SDK, so an APK cannot be compiled here. On a machine with **Android Studio, JDK 17+ and Android SDK (API 35+)**:
+**Automated (GitHub Actions):** every push to `main` runs `.github/workflows/build-android.yml` on an Ubuntu runner with Node 24, JDK 21 and Android SDK 37, and produces a downloadable `english-kssm-apk` artifact containing `app-debug.apk`. You can also trigger it manually from the **Actions → Build Android APK → Run workflow** tab. Download the artifact, extract `app-debug.apk`, and open it on your Android phone (allow "Install unknown apps" if prompted).
+
+**Locally:** this Termux checkout has no Java JDK, Gradle or Android SDK, so an APK cannot be compiled on the phone itself. On a computer with **Android Studio, JDK 21+ and Android SDK 37**:
 
 ```sh
 npm install
-npm run build
-npm run cap:add:android   # creates the android/ native project (once)
-npm run cap:sync          # copies dist/ into the Android project after any web change
-npx cap open android      # then Build → Build APK(s) in Android Studio
+npm run cap:sync          # builds dist/ and copies web assets into android/
+cd android && ./gradlew assembleDebug
 ```
 
-The Capacitor app ID is `my.edu.kssm.english` (configured in `capacitor.config.ts`).
+The debug APK appears at `android/app/build/outputs/apk/debug/app-debug.apk`. The Capacitor app ID is `my.edu.kssm.english` (configured in `capacitor.config.ts`), and the Android native project is committed under `android/`.
 
 ## Notes & sources
 
