@@ -43,9 +43,9 @@ npm run preview
 
 ## Getting the Android APK
 
-**Automated (GitHub Actions):** every push to `main` runs `.github/workflows/build-android.yml` on an Ubuntu runner with Node 24, JDK 21 and Android SDK 37, and produces a downloadable `english-kssm-apk` artifact containing `app-debug.apk`. You can also trigger it manually from the **Actions → Build Android APK → Run workflow** tab. Download the artifact, extract `app-debug.apk`, and open it on your Android phone (allow "Install unknown apps" if prompted).
+**Automated (GitHub Actions):** every push to `main` runs `.github/workflows/build-android.yml` on an Ubuntu runner with Node 24, JDK 21 and Android SDK 37.2 (compile) / 36 (target), and produces a downloadable `english-kssm-apk` artifact containing `app-debug.apk`. You can also trigger it manually from the **Actions → Build Android APK → Run workflow** tab. Download the artifact, extract `app-debug.apk`, and open it on your Android phone (allow "Install unknown apps" if prompted). The latest APK is also attached to the [GitHub Releases](../../releases) page for direct download.
 
-**Locally:** this Termux checkout has no Java JDK, Gradle or Android SDK, so an APK cannot be compiled on the phone itself. On a computer with **Android Studio, JDK 21+ and Android SDK 37**:
+**Locally:** this Termux checkout has no Java JDK, Gradle or Android SDK, so an APK cannot be compiled on the phone itself. On a computer with **Android Studio, JDK 21+ and Android SDK 37.2**:
 
 ```sh
 npm install
